@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Quicksand:wght@500&display=swap');
+
+.simplifier-main {
+  font-family: 'Quicksand', 'Montserrat', Arial, sans-serif;
+  background: #f6f8fa;
+  min-height: 100vh;
+  padding: 40px 0 0 0;
+}
+
+.simplifier-title {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.simplifier-subtitle {
+  text-align: center;
+  font-size: 1.15rem;
+  color: #334155;
+  margin-bottom: 2rem;
+}
+
+.simplifier-sections {
+  display: flex;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.simplifier-left, .simplifier-right {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(30,41,59,0.08);
+  padding: 2rem 2rem 1.5rem 2rem;
+  flex: 1 1 400px;
+  min-width: 320px;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.simplifier-upload-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pdf-upload-label {
+  background: #2563eb;
+  color: #fff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s;
+}
+
+.pdf-upload-label:hover {
+  background: #38bdf8;
+}
+
+.pdf-upload-icon {
+  font-size: 1.3rem;
+}
+
+.pdf-file-name {
+  color: #2563eb;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.simplifier-textarea {
+  width: 100%;
+  font-size: 1.1rem;
+  font-family: 'Quicksand', Arial, sans-serif;
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  padding: 1rem;
+  resize: vertical;
+  background: #f6f8fa;
+  color: #23272a;
+  margin-bottom: 0.5rem;
+  transition: border 0.2s;
+}
+
+.simplifier-textarea:focus {
+  border-color: #38bdf8;
+  outline: none;
+}
+
+.simplifier-examples {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+  color: #334155;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.example-btn {
+  background: #e0e7ef;
+  color: #2563eb;
+  font-family: 'Quicksand', Arial, sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.example-btn:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+.simplify-btn, .translate-btn {
+  background: #2563eb;
+  color: #fff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 12px 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  align-self: flex-end;
+  box-shadow: 0 2px 8px rgba(59,130,246,0.12);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  margin-top: 0.5rem;
+}
+
+.simplify-btn:disabled, .translate-btn:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+.simplify-btn:hover:not(:disabled),
+.simplify-btn:focus:not(:disabled),
+.translate-btn:hover:not(:disabled),
+.translate-btn:focus:not(:disabled) {
+  background: #38bdf8;
+  color: #181c1f;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.16);
+}
+
+.summary-output, .tamil-output {
+  margin-top: 1rem;
+}
+
+.summary-output h2, .tamil-output h2 {
+  font-size: 1.15rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: #2563eb;
+  margin-bottom: 0.7rem;
+}
+
+.output-text {
+  font-size: 1rem;
+  color: #334155;
+  min-height: 60px;
+  margin-bottom: 0.5rem;
+  word-break: break-word;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .simplifier-sections {
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 98vw;
+  }
+  .simplifier-left, .simplifier-right {
+    max-width: 98vw;
+    min-width: unset;
+    padding: 1.2rem 0.7rem 1rem 0.7rem;
+  }
+}

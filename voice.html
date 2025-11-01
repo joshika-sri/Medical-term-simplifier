@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <title>Medical Report Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f0ff;
+      color: #003366;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      color: #002244;
+    }
+    .report {
+      background: #ffffff;
+      border: 2px solid #3399ff;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #3399ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #267fd9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Medical Report Summary</h1>
+
+  <!-- English Summary -->
+  <div class="report">
+    <h2>English Summary</h2>
+    <p id="english-text">
+      The patient has shown good recovery after the surgery. Blood pressure and sugar levels are within the normal range.
+      A follow-up checkup is recommended after two weeks. Regular exercise and a balanced diet are advised.
+    </p>
+    <button onclick="readAloud('english-text', 'en')">Read in English</button>
+  </div>
+
+  <!-- Tamil Summary -->
+  <div class="report">
+    <h2>தமிழ் சுருக்கம்</h2>
+    <p id="tamil-text">
+      நோயாளி அறுவை சிகிச்சைக்கு பிறகு நல்ல முன்னேற்றம் காட்டியுள்ளார். இரத்த அழுத்தம் மற்றும் சர்க்கரை அளவுகள் சாதாரண நிலையில் உள்ளன.
+      இரண்டு வாரங்களுக்கு பிறகு பின்தொடர் பரிசோதனை பரிந்துரைக்கப்படுகிறது. வழக்கமான உடற்பயிற்சி மற்றும் சீரான உணவு அவசியம்.
+    </p>
+    <button onclick="readAloud('tamil-text', 'ta')">தமிழில் வாசிக்க</button>
+  </div>
+
+  <script>
+    function readAloud(elementId, lang) {
+      const text = document.getElementById(elementId).innerText;
+      const speech = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+
+      // Pick a voice that matches the language
+      const selectedVoice = voices.find(voice => voice.lang.startsWith(lang));
+      if (selectedVoice) {
+        speech.voice = selectedVoice;
+      }
+
+      window.speechSynthesis.speak(speech);
+    }
+
+    // Ensure voices are loaded
+    window.speechSynthesis.onvoiceschanged = () => {};
+  </script>
+</body>
+</html>
